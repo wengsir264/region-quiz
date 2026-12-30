@@ -184,6 +184,19 @@ main{max-width:900px;margin:0 auto;padding:22px 16px 0}
 .cgroup{margin:12px 0 18px}
 .cgroup-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted);margin:0 0 8px;letter-spacing:.04em}
 
+/* 国家档案 */
+.fcats{margin-top:16px}
+.fcats section{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:16px;overflow:hidden}
+.fhead{display:flex;align-items:center;gap:9px;padding:13px 16px;background:#fbf8f1;border-bottom:1px solid var(--line)}
+.fhead h2{margin:0;font-size:16px;font-weight:700}
+.fhead .mini{margin-left:auto}
+.ficon{font-size:17px}
+.frow{display:flex;gap:12px;padding:9px 16px;border-bottom:1px solid #f5f0e5;font-size:12.5px;align-items:baseline}
+.frow:last-child{border-bottom:0}
+.frow b{min-width:88px;color:var(--gold);font-weight:600;white-space:nowrap;font-size:12.5px}
+.frow p{margin:0;color:#3b434f;line-height:1.55}
+@media(max-width:430px){.frow{flex-direction:column;gap:2px}.frow b{min-width:0}}
+
 /* report */
 .rep{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
 .rep .row{display:grid;grid-template-columns:1fr 64px 64px;gap:8px;padding:11px 16px;font-size:12.5px;border-bottom:1px solid #f0eadf;align-items:center}
@@ -202,7 +215,7 @@ main{max-width:900px;margin:0 auto;padding:22px 16px 0}
 </div></div>
 <main id="view"></main>
 <footer class="foot">
-  题库 179 题（原站六章全部题目，题干措辞每轮改写）· 6 章 · 支持整章练或按国家单独练 · 400 张名人卡抽到不重复<br>
+  题库 179 题（原站六章全部题目）· 6 章 · 按国家单独练 · 400 张名人卡不重复 · 29 国 × 五类国家档案<br>
   抽卡：R 65% / SR 20% / SSR 10% / UR 5%，5 抽保底 SR、10 抽保底 SSR、15 抽保底 UR；保底撞同一抽则一次给多张
 </footer>
 
@@ -221,6 +234,7 @@ const CHAPTERS = [
 ];
 const TYPE_NAME = {single:"单项选择", multi:"多项选择", tf:"判断题"};
 const RARITY_NAME = {R:"R", SR:"SR", SSR:"SSR", UR:"UR"};
+const FACTS = {"countries": ["英国", "法国", "德国", "意大利", "西班牙", "荷兰", "葡萄牙", "丹麦", "瑞典", "挪威", "芬兰", "冰岛", "爱沙尼亚", "波兰", "捷克", "俄罗斯", "哈萨克斯坦", "乌兹别克斯坦", "蒙古", "中国", "日本", "韩国", "美国", "加拿大", "澳大利亚", "新西兰", "新加坡", "越南", "太平洋岛国"], "cats": [{"key": "politics", "title": "政治体系", "icon": "🏛", "rows": [["英国", "议会制君主立宪；国王虚位，首相与下议院掌实权"], ["法国", "半总统制（第五共和国）；总统直选，总理对议会负责"], ["德国", "联邦议会共和制；总统礼仪性，总理握实权"], ["意大利", "议会共和制；总统为国家元首，总理掌行政"], ["西班牙", "议会制君主立宪；国王为国家元首"], ["荷兰", "议会制君主立宪；国王、首相与两院分权"], ["葡萄牙", "半总统制共和国；总统直选，总理掌行政"], ["丹麦", "议会制君主立宪；一院制议会，国王虚位"], ["瑞典", "议会制君主立宪；国王仅礼仪职能"], ["挪威", "议会制君主立宪；国王与一院制议会"], ["芬兰", "议会共和制；总统与总理分权"], ["冰岛", "议会共和制；总统直选，总理掌行政"], ["爱沙尼亚", "议会共和制；总统由议会选出"], ["波兰", "半总统制；总统直选，总理掌行政"], ["捷克", "议会共和制；总统2013年起直选，总理掌实权"], ["俄罗斯", "联邦半总统制；总统权力强，国家杜马为下院"], ["哈萨克斯坦", "总统制共和国；2022年修宪后总统单任七年"], ["乌兹别克斯坦", "总统制共和国；两院制议会"], ["蒙古", "议会制（半总统）；大呼拉尔为最高权力机关"], ["中国", "社会主义共和国；人民代表大会制度"], ["日本", "议会制君主立宪；天皇为象征，首相掌实权"], ["韩国", "总统制共和制；总统直选、单任五年"], ["美国", "总统制联邦共和；三权分立，国会两院"], ["加拿大", "联邦议会制君主立宪；英王元首，总督代表"], ["澳大利亚", "联邦议会制君主立宪；总督代表英王"], ["新西兰", "议会制君主立宪；一院制，总督代表英王"], ["新加坡", "议会共和制（西敏制）；总统与总理分权"], ["越南", "社会主义共和国；一党制，国会为最高权力机关"], ["太平洋岛国", "多为议会制共和国或君主立宪（汤加仍为王国）"]]}, {"key": "custom", "title": "习俗", "icon": "🎎", "rows": [["英国", "排队文化、下午茶、酒吧（pub）社交"], ["法国", "贴面礼 bise、餐前 apéro、晚餐偏晚"], ["德国", "重视准时、周日商店关门、十月啤酒节"], ["意大利", "午餐时间长、站着喝咖啡、八月长假"], ["西班牙", "午休 siesta、晚九点后晚餐、tapas 小食"], ["荷兰", "自行车通勤、说话直接、生日围圈而坐"], ["葡萄牙", "鳕鱼为主菜、法多音乐、家庭聚餐时间长"], ["丹麦", "hygge 温馨生活、自行车、圣诞午餐"], ["瑞典", "lagom 适度哲学、fika 咖啡休息、仲夏节"], ["挪威", "户外生活 friluftsliv、国庆穿民族服 bunad"], ["芬兰", "桑拿社交、仲夏篝火、喜静少言"], ["冰岛", "圣诞“书潮”、地热泳池、精灵传说"], ["爱沙尼亚", "唱歌节、政务全面数字化、桑拿"], ["波兰", "圣诞夜十二道菜、命名日庆祝"], ["捷克", "啤酒文化、复活节彩蛋、五月节"], ["俄罗斯", "新年为最重节日、面包加盐迎客"], ["哈萨克斯坦", "好客传统、马奶酒 kumys、纳吾鲁孜节"], ["乌兹别克斯坦", "抓饭 plov 待客、纳吾鲁孜节"], ["蒙古", "那达慕、奶茶、献哈达、进出蒙古包有礼"], ["中国", "春节团圆、中秋赏月、红包"], ["日本", "鞠躬、脱鞋入室、赏樱、送礼"], ["韩国", "长幼尊卑、双手接物、聚餐喝烧酒"], ["美国", "小费文化、感恩节、见面寒暄随意"], ["加拿大", "英法双语、冰球、感恩节较早"], ["澳大利亚", "户外烤肉 barbie、海滩文化、互称 mate"], ["新西兰", "毛利 haka 战舞、hongi 碰鼻礼"], ["新加坡", "多元种族节日、食阁 hawker 文化"], ["越南", "春节 Tet、祭祖、摩托车出行"], ["太平洋岛国", "kava 仪式、戴花环迎客、村落共享"]]}, {"key": "river", "title": "河流", "icon": "🌊", "rows": [["英国", "泰晤士河经伦敦，塞文河为最长河"], ["法国", "卢瓦尔河最长，塞纳河穿巴黎"], ["德国", "莱茵河为航运主干，易北河横贯东部"], ["意大利", "波河最长，滋养北部平原"], ["西班牙", "塔霍河最长，埃布罗河独流入地中海"], ["荷兰", "莱茵河三角洲，马斯河穿境"], ["葡萄牙", "杜罗河产波特酒，特茹河经里斯本"], ["丹麦", "古曾河为最长河"], ["瑞典", "约塔河、克拉尔河"], ["挪威", "格洛马河最长"], ["芬兰", "凯米约基河流入波的尼亚湾"], ["冰岛", "肖尔索河最长，多冰川融水"], ["爱沙尼亚", "派尔努河、纳尔瓦河"], ["波兰", "维斯瓦河最长，奥得河在西部"], ["捷克", "伏尔塔瓦河穿布拉格"], ["俄罗斯", "伏尔加河为欧洲最长河，另有鄂毕、叶尼塞、勒拿"], ["哈萨克斯坦", "锡尔河、伊犁河、乌拉尔河"], ["乌兹别克斯坦", "阿姆河与锡尔河，均注入咸海"], ["蒙古", "色楞格河、鄂尔浑河"], ["中国", "长江、黄河"], ["日本", "信浓川最长，利根川流域最广"], ["韩国", "汉江经首尔，洛东江在东南"], ["美国", "密西西比河、科罗拉多河、五大湖"], ["加拿大", "马更些河最长，圣劳伦斯河通海"], ["澳大利亚", "墨累河最长，达令河为其支流"], ["新西兰", "怀卡托河最长"], ["新加坡", "新加坡河为历史航道"], ["越南", "红河在北部，湄公河在南部三角洲"], ["太平洋岛国", "河流短小，多依赖雨水与地下水"]]}, {"key": "company", "title": "公司", "icon": "🏢", "rows": [["英国", "壳牌 Shell、汇丰 HSBC、阿斯利康"], ["法国", "LVMH 路易威登、空客 Airbus、欧莱雅"], ["德国", "大众、宝马、奔驰、西门子、巴斯夫"], ["意大利", "法拉利、菲亚特、普拉达"], ["西班牙", "Zara（Inditex）、桑坦德银行"], ["荷兰", "飞利浦、ASML（光刻机）、喜力"], ["葡萄牙", "EDP 电力、Galp 能源"], ["丹麦", "马士基、乐高、诺和诺德、维斯塔斯"], ["瑞典", "宜家、爱立信、沃尔沃、H&M、Spotify"], ["挪威", "Equinor 国家石油、Telenor"], ["芬兰", "诺基亚、通力电梯"], ["冰岛", "冰岛航空、Marel 食品设备"], ["爱沙尼亚", "Skype 起源地、Wise、Bolt"], ["波兰", "CD Projekt（《巫师》）、LOT 航空"], ["捷克", "斯柯达汽车、Pilsner Urquell 啤酒"], ["俄罗斯", "俄气 Gazprom、Yandex、俄航"], ["哈萨克斯坦", "哈国家石油、阿斯塔纳航空"], ["乌兹别克斯坦", "UzAuto 汽车、乌兹别克航空"], ["蒙古", "奥尤陶勒盖铜金矿（力拓运营）"], ["中国", "华为、比亚迪、腾讯、宁德时代"], ["日本", "丰田、索尼、任天堂、松下"], ["韩国", "三星、现代、LG、起亚"], ["美国", "苹果、微软、谷歌、亚马逊、特斯拉"], ["加拿大", "Shopify、庞巴迪、加拿大国家铁路"], ["澳大利亚", "必和必拓 BHP、力拓、澳航 Qantas"], ["新西兰", "恒天然乳业、新西兰航空"], ["新加坡", "新加坡航空、星展银行 DBS、Grab"], ["越南", "VinFast 汽车、越南航空、Vinamilk"], ["太平洋岛国", "以旅游与渔业为主，如斐济航空"]]}, {"key": "fame", "title": "以什么闻名", "icon": "⭐", "rows": [["英国", "君主立宪传统、BBC、英超、莎士比亚"], ["法国", "埃菲尔铁塔、葡萄酒、香水、时尚"], ["德国", "汽车工业、啤酒节、精密制造"], ["意大利", "古罗马遗迹、文艺复兴、披萨与意面"], ["西班牙", "弗拉门戈、高迪建筑、海鲜饭"], ["荷兰", "风车、郁金香、运河、奶酪"], ["葡萄牙", "大航海时代、波特酒、青花瓷砖"], ["丹麦", "安徒生童话、北欧设计、乐高"], ["瑞典", "诺贝尔奖、宜家、极光与森林"], ["挪威", "峡湾、三文鱼、石油基金"], ["芬兰", "桑拿、极光、圣诞老人村、教育"], ["冰岛", "火山与冰川、地热温泉、极光"], ["爱沙尼亚", "数字政府 e-Estonia、唱歌节"], ["波兰", "肖邦、琥珀、二战记忆"], ["捷克", "布拉格老城、啤酒、水晶玻璃"], ["俄罗斯", "红场与克里姆林宫、芭蕾、文学"], ["哈萨克斯坦", "大草原、拜科努尔航天发射场"], ["乌兹别克斯坦", "丝路古城撒马尔罕、棉花"], ["蒙古", "成吉思汗、草原游牧、那达慕"], ["中国", "长城、高铁、中华美食"], ["日本", "樱花、动漫、寿司、新干线"], ["韩国", "K-pop、韩剧、泡菜、半导体"], ["美国", "好莱坞、硅谷、自由女神像、NBA"], ["加拿大", "尼亚加拉瀑布、枫糖、洛基山、冰球"], ["澳大利亚", "大堡礁、袋鼠考拉、悉尼歌剧院"], ["新西兰", "《指环王》取景地、极限运动、毛利文化"], ["新加坡", "花园城市、滨海湾金沙、航运枢纽"], ["越南", "下龙湾、越南咖啡、河粉"], ["太平洋岛国", "珊瑚礁度假、kava、观鲸"]]}]};
 const RARITY_COLOR = {R:"#6f8095", SR:"#2f7fbf", SSR:"#8355c0", UR:"#c2761a"};
 
 /* ================== 状态 ================== */
@@ -260,14 +274,39 @@ function overall(){
 function cardOwned(){ return CARDS.filter(c=>S.cards[c.id]).length; }
 
 /* ================== 出题实例 ================== */
+function negateStem(stem){
+  if(stem.indexOf("?") >= 0) return null;
+  if(/whereas|while|, but |;/i.test(stem)) return null;
+  const M = [[" was built "," was not built "],[" lies in "," does not lie in "],[" is located "," is not located "],
+    [" consists of "," does not consist of "],[" belongs to "," does not belong to "],[" is home to "," is not home to "],
+    [" lies "," does not lie "],[" lie "," do not lie "],[" borders "," does not border "],[" hosts "," does not host "],
+    [" covers "," does not cover "],[" flows "," does not flow "],[" contains "," does not contain "],
+    [" produces "," does not produce "],[" became "," did not become "],[" includes "," does not include "],
+    [" has "," does not have "],[" have "," do not have "],[" was "," was not "],[" were "," were not "],
+    [" are "," are not "],[" is "," is not "]];
+  for(const [a,b] of M){
+    if(stem.split(a).length - 1 === 1) return stem.replace(a,b);
+  }
+  return null;
+}
 function buildInstance(q){
   const stems = [q.stem].concat(q.variants||[]);
-  const stem = stems[Math.floor(Math.random()*stems.length)];
-  let options, ans;
-  const letters = "ABCDE";
+  let stem = stems[Math.floor(Math.random()*stems.length)];
+  let flipped = false;
   if(q.type === "tf"){
-    options = q.options.map(o=>o.t);
-    ans = q.answer.map(a => letters[q.options.findIndex(o=>o.k===a)]);
+    const n = negateStem(stem);
+    if(n && Math.random() < 0.45){ stem = n; flipped = true; }
+  }
+  const letters = "ABCDE";
+  let options, ans;
+  if(q.type === "tf"){
+    const base = q.options.map(o=>o.t);
+    let trueIdx = 0;
+    q.options.forEach((o,i)=>{ if(q.answer.includes(o.k)) trueIdx = i; });
+    if(flipped) trueIdx = 1 - trueIdx;
+    const order = shuffle([0,1]);
+    options = order.map(i=>base[i]);
+    ans = [letters[order.indexOf(trueIdx)]];
   }else{
     const order = shuffle(q.options.map((o,i)=>i));
     options = order.map(i=>q.options[i].t);
@@ -276,7 +315,7 @@ function buildInstance(q){
       return letters[order.indexOf(idx)];
     });
   }
-  return {q, stem, options, ans: ans.slice().sort(), letters};
+  return {q, stem, options, ans: ans.slice().sort(), letters, flipped};
 }
 let sess = null;
 let showDraw = false;
@@ -360,7 +399,7 @@ function judge(){
 }
 
 /* ================== 路由 ================== */
-const ROUTES = ["home","chapters","wrong","cards","stats","quiz"];
+const ROUTES = ["home","chapters","facts","wrong","cards","stats","quiz"];
 function route(){
   const h = (location.hash||"#/home").replace("#/","").split("?")[0];
   return ROUTES.includes(h) ? h : "home";
@@ -369,7 +408,7 @@ function route(){
 /* ================== 视图 ================== */
 function navHTML(){
   const r = route();
-  const items = [["home","首页"],["chapters","章节"],["wrong","错题本"],["cards","图鉴"],["stats","报告"]];
+  const items = [["home","首页"],["chapters","章节"],["facts","档案"],["wrong","错题本"],["cards","图鉴"],["stats","报告"]];
   return items.map(([k,t])=>`<a class="tab ${r===k?'on':''}" href="#/${k}">${t}</a>`).join("");
 }
 
@@ -410,12 +449,13 @@ function homeHTML(){
   <div class="sect"><h2>章节作业</h2><span>每次开始，题干与选项都会重新组合</span></div>
   <div class="chgrid">${chapCards}</div>
 
-  <div class="sect"><h2>怎么用</h2><span>3 步</span></div>
+  <div class="sect"><h2>怎么用</h2><span>5 步</span></div>
   <div class="rep" style="padding:16px 18px">
     <p class="mini" style="margin:0 0 8px">① 在「章节」页选整章，或点国家标签只练某个国家（如英国 6 题、日本 8 题）：单选/判断点选项即判，多选按「提交答案」。</p>
     <p class="mini" style="margin:0 0 8px">② 判完第 1 秒抽卡——R / SR / SSR / UR，卡面是所练国家的名人（不重复）；同时弹出英文原文解析与中文对照。</p>
     <p class="mini" style="margin:0 0 8px">③ 做错的题自动进错题本；图鉴里看收集进度与保底距离，报告里看每章正确率。</p>
-    <p class="mini" style="margin:0">④ 题目核心不变，但每轮从 2 种以上题干措辞里随机抽一种、选项顺序重排，避免只背位置和原句。</p>
+    <p class="mini" style="margin:0 0 8px">④ 考点不变，但每轮题干措辞随机换、选项顺序重排；判断题还有时会改写成否定式表述（对/错随之翻转），对错按钮的先后也随机。</p>
+    <p class="mini" style="margin:0">⑤ 「档案」页把考过的国家按政治体系、习俗、河流、公司、以什么闻名五类单独立档，一类一块，方便顺着背。</p>
   </div>`;
 }
 
@@ -578,6 +618,21 @@ function wrongHTML(){
   ${items}`;
 }
 
+function factsHTML(){
+  const catRow = FACTS.cats.map((c,i)=>`<button class="chip" data-act="jump" data-target="f-${c.key}">${c.icon} ${c.title}</button>`).join("");
+  const blocks = FACTS.cats.map(c=>`
+    <section id="f-${c.key}">
+      <div class="fhead"><span class="ficon">${c.icon}</span><h2>${c.title}</h2><span class="mini">${c.rows.length} 个国家</span></div>
+      ${c.rows.map(([cn,txt])=>`<div class="frow"><b>${esc(cn)}</b><p>${esc(txt)}</p></div>`).join("")}
+    </section>`).join("");
+  return `<div class="hero">
+    <div class="eyebrow">COUNTRY FILE</div>
+    <h1>国家档案 <em>${FACTS.countries.length}</em></h1>
+    <p>题库里考过的每一国，按政治体系、习俗、河流、公司、以什么闻名五类单独立档。温书时顺着五类一起捋，考点就不会散。</p>
+  </div>
+  <div class="chips" style="margin-top:14px">${catRow}</div>
+  <div class="fcats">${blocks}</div>`;
+}
 function cardsHTML(){
   const p = pityLeft();
   const owned = cardOwned();
@@ -659,6 +714,7 @@ function render(){
   else if(r === "chapters") html = chaptersHTML();
   else if(r === "quiz") html = quizHTML();
   else if(r === "wrong") html = wrongHTML();
+  else if(r === "facts") html = factsHTML();
   else if(r === "cards") html = cardsHTML();
   else if(r === "stats") html = statsHTML();
   document.getElementById("view").innerHTML = html;
@@ -670,7 +726,11 @@ document.addEventListener("click", function(e){
   if(!t) return;
   const act = t.dataset.act;
 
-  if(act === "start"){ startQuiz(t.dataset.ch, t.dataset.c || null); }
+  if(act === "jump"){
+    const el = document.getElementById(t.dataset.target);
+    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  else if(act === "start"){ startQuiz(t.dataset.ch, t.dataset.c || null); }
   else if(act === "pick"){
     if(!sess || sess.judged) return;
     const k = t.dataset.k;
